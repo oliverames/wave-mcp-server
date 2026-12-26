@@ -4,6 +4,8 @@
 
 <h1 align="center">MCP Server for Wave</h1>
 
+> **Archived.** I'm not working on this project anymore.
+
 <p align="center">
   <strong>Review Wave accounting and manage invoices through your MCP client</strong>
 </p>
@@ -357,7 +359,7 @@ Users authorize against their own Wave account, tokens are encrypted before
 storage, and write access is chosen at authorization time so a read-only
 connection cannot be escalated later.
 
-The configured endpoint is `https://wave.amesvt.com/mcp`. The Worker implements an owner allowlist and rejects unapproved accounts before storing their tokens. This endpoint is not a general public service. Use the Worker deployment guide to configure your own installation.
+My own copy ran at `wave.amesvt.com` and is offline now, so you'll need to deploy the Worker yourself. It has an owner allowlist and rejects unapproved accounts before storing their tokens.
 
 See [worker/README.md](worker/README.md) for setup and the security model.
 
@@ -397,7 +399,7 @@ npm run release:check     # package and plugin version consistency
 npm run build:mcpb        # desktop bundle
 ```
 
-Contributions welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
+See [CONTRIBUTING.md](CONTRIBUTING.md) for how the project is put together.
 
 Linear records verified npm and GitHub/MCPB delivery in this repository's Ames Consulting (AME) release pipeline. The hosted OAuth Worker is a separate delivery channel. See [release reporting](.github/RELEASES.md) for issue references, credentials and reporting-only recovery.
 
