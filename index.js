@@ -31,7 +31,7 @@ import { captureFatalError, captureToolError, errorReportingEnabled, flushErrorR
 // import-time config resolution and the stdio autostart are both skipped.
 const IS_CLOUDFLARE_WORKERS = globalThis.navigator?.userAgent === "Cloudflare-Workers";
 
-const SERVER_VERSION = "2.0.0";
+const SERVER_VERSION = "2.0.1";
 
 // --- Structured Logging ---
 // JSON lines on stderr. stdout carries the MCP stdio JSON-RPC stream, so

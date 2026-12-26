@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.0.1] - 2026-12-26
+
+### Security
+
+- Update cross-spawn, Hono, the Hono Node adapter, and Sentry to versions
+  without known vulnerabilities.
+
 ## [2.0.0] - 2026-10-28
 
 ### Security
