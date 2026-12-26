@@ -58,7 +58,7 @@
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.31.0",
-    "@sentry/node": "11.9.0",
+    "@sentry/node": "11.29.0",
     "zod": "^4.4.3"
   }
 }
