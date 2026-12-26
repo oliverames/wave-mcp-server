@@ -34,15 +34,8 @@ Client → OAuthProvider ──┬─ /mcp modern → SDK v2 factory, per reques
 
 ## Status
 
-Deployed at **https://wave.amesvt.com** and fully configured.
-
-| Piece | State |
-|-------|-------|
-| Worker deployed, custom domain, DNS | done |
-| KV namespace (`WAVE_OAUTH_KV`) | done |
-| `COOKIE_ENCRYPTION_KEY`, `DATA_ENCRYPTION_KEY` | done |
-| `WAVE_CLIENT_ID`, `WAVE_CLIENT_SECRET` | done |
-| `ALLOWED_WAVE_USERS` | done |
+My own copy ran at `wave.amesvt.com` and is offline now, so you'll need to deploy
+your own. The examples below use `wave.example.com` for your host.
 
 This deployment is private: the `ALLOWED_WAVE_USERS` secret restricts it to a
 single Wave account. It is set out of band rather than committed because this
@@ -53,7 +46,7 @@ should set it to its own account, or leave it unset to accept any account.
 
 1. **Create a Wave OAuth application** at
    <https://developer.waveapps.com/>. Set the redirect URI to
-   `https://wave.amesvt.com/callback` for production, and
+   `https://wave.example.com/callback` for production, and
    `http://localhost:8787/callback` for local development.
 
 2. **Create the KV namespace** and put its id in `wrangler.jsonc`. Already
@@ -138,15 +131,15 @@ credentials and each must pass:
 
 ```bash
 # 1. The OAuth boundary holds: 401, never tool or catalog data.
-curl -s -o /dev/null -w "%{http_code}\n" https://wave.amesvt.com/mcp
+curl -s -o /dev/null -w "%{http_code}\n" https://wave.example.com/mcp
 
 # 2. Security headers are present.
-curl -s -D - -o /dev/null https://wave.amesvt.com/ \
+curl -s -D - -o /dev/null https://wave.example.com/ \
   | grep -i "strict-transport\|referrer-policy\|x-content-type\|x-frame-options"
 
 # 3. The Origin gate rejects a hostile browser origin.
 curl -s -o /dev/null -w "%{http_code}\n" \
-  -H "Origin: https://evil.example.com" https://wave.amesvt.com/mcp
+  -H "Origin: https://evil.example.com" https://wave.example.com/mcp
 ```
 
 Expect `401`, four headers, and `403`.

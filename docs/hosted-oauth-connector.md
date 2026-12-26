@@ -33,7 +33,7 @@ Wave is refused at `/callback` before a token is stored, and the check runs
 again on every MCP session, so removing an entry ends a connection that already
 exists rather than only blocking new ones.
 
-The deployment at `wave.amesvt.com` is private and allows a single account. A
+My own copy at `wave.amesvt.com` allowed a single account and is offline now. A
 copy you self-host should name your own account, or leave the variable empty to
 accept any Wave account.
 
