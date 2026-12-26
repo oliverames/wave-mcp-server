@@ -4,8 +4,6 @@
 
 <h1 align="center">MCP Server for Wave</h1>
 
-> **Archived.** I retired this in November 2026 and shut down the hosted connector. The code still covers what's described below, but I'm not keeping it up to date with Wave's API.
-
 <p align="center">
   <strong>Review Wave accounting and manage invoices through your MCP client</strong>
 </p>
