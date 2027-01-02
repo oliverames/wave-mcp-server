@@ -4,6 +4,10 @@ on:
   push:
     branches: [main]
   pull_request:
+  # Weekly, so a field Wave renames or removes shows up as a failed run
+  # even when nothing here has changed.
+  schedule:
+    - cron: "17 13 * * 1"
 
 permissions:
   contents: read
@@ -33,7 +37,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        node-version: ["20.x", "22.x"]
+        node-version: ["22.x", "24.x"]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v6

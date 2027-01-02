@@ -1,5 +1,17 @@
 # Worklog
 
+## 2027-01-02 - Bring the project back into maintenance
+
+**What changed**: Oliver asked to bring the project back. GitHub had already lost its archive flag and notice on December 26. Raised the Node floor to 22.12 to match the Hono Node adapter (#12), moved releases to npm trusted publishing (#11), and added a weekly CI run so Wave schema drift surfaces on its own.
+
+**Decisions made**: Raised `engines` rather than pinning an older adapter, because Node 20 is past end of life and a pin would hold back security fixes. That drops a supported runtime, so the next release is a major version, as 2.0.0 was.
+
+**Left off at**: The hosted Worker, its KV namespace and the wave.amesvt.com custom domain no longer exist in Cloudflare; bringing it back is a full redeploy. Trusted publishing needs the GitHub publisher registered on npmjs.com before the next tag.
+
+**Open questions**: Whether to redeploy the hosted connector.
+
+---
+
 ## 2026-10-29 - Verify npm delivery and recent-change checks
 
 **What changed**: Verified the public npm registry serves version 2.0.0, matching the committed package version. Both full maintenance runs found this version already up to date. No new upload ran. The prior publication-pending status is resolved by the registry check.
