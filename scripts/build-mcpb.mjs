@@ -82,7 +82,7 @@ const manifest = {
   compatibility: {
     claude_desktop: ">=0.10.0",
     platforms: ["darwin", "win32", "linux"],
-    runtimes: { node: ">=18.0.0" },
+    runtimes: { node: ">=22.12.0" },
   },
 };
 

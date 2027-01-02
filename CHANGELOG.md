@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Require Node.js 22.12 or later, the minimum of the bundled Hono Node
+  adapter, and test Node 22 and 24 in CI. Node 20 reached end of life in
+  April 2026. The desktop bundle now declares the same minimum.
+- Publish releases through npm trusted publishing instead of a stored token.
+- Run CI weekly so a change to Wave's schema surfaces without a new commit.
+
 ## [2.0.1] - 2026-12-26
 
 ### Security

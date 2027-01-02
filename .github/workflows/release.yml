@@ -42,10 +42,13 @@ jobs:
             exit 1
           fi
 
+      # Trusted publishing: npm exchanges this job's OIDC token for a
+      # one-time publish credential, so no long-lived NPM_TOKEN can expire or
+      # leak. It needs npm 11.5.1 or later, newer than Node 22 bundles.
       - name: Publish to npm
-        run: npm publish --provenance --access public
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          npm install -g npm@latest --no-audit --no-fund
+          npm publish --provenance --access public
 
       - name: Build the MCPB bundle
         run: npm run build:mcpb
